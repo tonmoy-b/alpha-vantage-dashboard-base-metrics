@@ -20,7 +20,7 @@ export default function () {
 
   check(res, {
     "status is 200": (r) => r.status === 200,
-     "valid JSON": (r) => {
+"valid JSON": (r) => {
             if (!r.body) return false;
             try {
                 const data = JSON.parse(r.body as string);
