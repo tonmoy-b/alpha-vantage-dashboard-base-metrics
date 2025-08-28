@@ -7,4 +7,6 @@ k6 run dist/prices_test_load.js
 npx tsc ./tests/loadtests/prices_stress_test.ts --outDir dist 
 k6 run ./dist/prices_stress_test.js 
 
+npm install --save-dev eslint prettier eslint-config-prettier eslint-plugin-prettier @types/k6
+
 
