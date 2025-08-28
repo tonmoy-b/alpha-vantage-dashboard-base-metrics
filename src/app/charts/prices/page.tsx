@@ -1,10 +1,17 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { Price, Indicator } from "@/types/financials";
+import { useEffect, useState } from 'react';
+import { Price, Indicator } from '@/types/financials';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-} from "recharts";
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from 'recharts';
 
 interface MergedData {
   date: string;
@@ -18,12 +25,14 @@ export default function PricesChart() {
 
   useEffect(() => {
     async function fetchData() {
-      const pricesRes = await fetch("/api/prices").then((r) => r.json());
-      const indicatorsRes = await fetch("/api/indicators").then((r) => r.json());
+      const pricesRes = await fetch('/api/prices').then((r) => r.json());
+      const indicatorsRes = await fetch('/api/indicators').then((r) =>
+        r.json(),
+      );
 
       const merged: MergedData[] = pricesRes.data.map((p: Price) => {
         const match: Indicator | undefined = indicatorsRes.indicators.find(
-          (i: Indicator) => i.date === p.date
+          (i: Indicator) => i.date === p.date,
         );
         return {
           date: p.date,
@@ -49,8 +58,18 @@ export default function PricesChart() {
           <Tooltip />
           <Legend />
           <Line type="monotone" dataKey="close" stroke="#8884d8" name="Close" />
-          <Line type="monotone" dataKey="sma_20" stroke="#82ca9d" name="SMA 20" />
-          <Line type="monotone" dataKey="ema_20" stroke="#ffc658" name="EMA 20" />
+          <Line
+            type="monotone"
+            dataKey="sma_20"
+            stroke="#82ca9d"
+            name="SMA 20"
+          />
+          <Line
+            type="monotone"
+            dataKey="ema_20"
+            stroke="#ffc658"
+            name="EMA 20"
+          />
         </LineChart>
       </ResponsiveContainer>
     </div>

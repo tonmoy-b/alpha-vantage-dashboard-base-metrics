@@ -1,7 +1,14 @@
-"use client";
+'use client';
 
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
-import { Price } from "@/types/financials";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+} from 'recharts';
+import { Price } from '@/types/financials';
 
 interface Props {
   data: Price[];

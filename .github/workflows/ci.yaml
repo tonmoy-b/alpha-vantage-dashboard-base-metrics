@@ -2,12 +2,12 @@ name: Lint and Format Check
 
 on:
   push:
-    branches: [ main, master, feature/* ]
+    branches: [main, master, feature/*]
   pull_request:
-    branches: 
-      - main 
+    branches:
+      - main
       - master
-      - feature/*  
+      - feature/*
 
 jobs:
   lint-format:

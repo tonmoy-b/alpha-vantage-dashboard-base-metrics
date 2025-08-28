@@ -1,12 +1,12 @@
-import PriceChart from "@/components/PriceChart";
-import { Price } from "@/types/financials";
+import PriceChart from '@/components/PriceChart';
+import { Price } from '@/types/financials';
 
 async function getData(): Promise<Price[]> {
-    //fetch locally right now for testing
-  const res = await fetch("http://localhost:3000/api/prices", {
-    cache: "no-store", // always fetch fresh data
+  //fetch locally right now for testing
+  const res = await fetch('http://localhost:3000/api/prices', {
+    cache: 'no-store', // always fetch fresh data
   });
-  if (!res.ok) throw new Error("Failed to fetch data");
+  if (!res.ok) throw new Error('Failed to fetch data');
   return res.json();
 }
 

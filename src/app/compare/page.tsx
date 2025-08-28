@@ -1,12 +1,18 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid,
-  Tooltip, Legend, ResponsiveContainer
-} from "recharts";
-import { X } from "lucide-react";
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from 'recharts';
+import { X } from 'lucide-react';
 
 interface StockData {
   date: string;
@@ -16,8 +22,8 @@ interface StockData {
 export default function Compare() {
   const [data, setData] = useState<StockData[]>([]);
   const [loading, setLoading] = useState(true);
-  const [symbols, setSymbols] = useState<string[]>(["AAPL", "MSFT"]);
-  const [newSymbol, setNewSymbol] = useState("");
+  const [symbols, setSymbols] = useState<string[]>(['AAPL', 'MSFT']);
+  const [newSymbol, setNewSymbol] = useState('');
 
   useEffect(() => {
     if (symbols.length === 0) {
@@ -48,7 +54,7 @@ export default function Compare() {
     if (symbol && !symbols.includes(symbol)) {
       setSymbols([...symbols, symbol]);
     }
-    setNewSymbol("");
+    setNewSymbol('');
   };
 
   const removeSymbol = (symbol: string) => {
@@ -109,7 +115,11 @@ export default function Compare() {
                   key={s}
                   type="monotone"
                   dataKey={s}
-                  stroke={["#8884d8", "#82ca9d", "#ff7300", "#ff0000", "#00bfff"][idx % 5]}
+                  stroke={
+                    ['#8884d8', '#82ca9d', '#ff7300', '#ff0000', '#00bfff'][
+                      idx % 5
+                    ]
+                  }
                 />
               ))}
             </LineChart>
